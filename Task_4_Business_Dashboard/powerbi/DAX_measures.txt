@@ -1,0 +1,15 @@
+Total Sales = SUM(Sales[Sales])
+Total Profit = SUM(Sales[Profit])
+Total Orders = DISTINCTCOUNT(Sales[Order_ID])
+Profit Margin % = DIVIDE([Total Profit], [Total Sales], 0)
+Sales Previous Period = CALCULATE([Total Sales], DATEADD('Calendar'[Date], -1, MONTH))
+Sales Growth % = DIVIDE([Total Sales] - [Sales Previous Period], [Sales Previous Period], 0)
+
+Suggested model:
+1. Import data/sample_sales_data.csv.
+2. Mark a Calendar table as the date table and relate Calendar[Date] to Sales[Order_Date].
+3. Add card visuals for Total Sales, Total Profit, Total Orders and Profit Margin %.
+4. Add a line chart by Calendar[Month] for Sales and Profit.
+5. Add slicers for Calendar[Date], Sales[Region], Sales[Category].
+6. Add bar charts for Sales by Category and Profit by Product.
+7. Use a consistent navy / teal / light-grey theme and add page navigation buttons.
